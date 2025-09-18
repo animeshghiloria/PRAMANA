@@ -17,11 +17,13 @@ const upload = multer({
   storage: storage,
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
   fileFilter: (req, file, cb) => {
-    // Accept images and PDFs only
-    if (file.mimetype.startsWith('image/') || file.mimetype === 'application/pdf') {
+    // Accept images, PDFs, and text files
+    if (file.mimetype.startsWith('image/') || 
+        file.mimetype === 'application/pdf' || 
+        file.mimetype === 'text/plain') {
       cb(null, true);
     } else {
-      cb(new Error('Only images and PDF files are allowed!'), false);
+      cb(new Error('Only images, PDF, and text files are allowed!'), false);
     }
   }
 });

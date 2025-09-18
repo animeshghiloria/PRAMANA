@@ -34,12 +34,102 @@ The project is organized into two main components:
 PRAMANA AI uses a multi-agent system with specialized roles:
 
 1. **Input Agent**: Processes and normalizes user input (text, images, PDFs, URLs)
+   - Integrates with Google's Gemini API for AI-powered analysis
 2. **Detector Agent**: Identifies potential misinformation patterns
 3. **Verification Agent**: Fact-checks content against trusted sources
 4. **Educator Agent**: Generates educational content to help users understand misinformation
 5. **Output Agent**: Formats the response for the frontend
 
+## Docker Deployment
+
+### Prerequisites
+
+- Docker Desktop installed and running
+- Docker Compose installed
+
+### Running with Docker
+
+1. **Make sure Docker Desktop is running**
+   - On Windows, run Docker Desktop as Administrator
+
+2. **Navigate to the project root directory**:
+   ```bash
+   cd path/to/PRAMANA
+   ```
+
+3. **Build and start the containers**:
+   ```bash
+   docker-compose up --build
+   ```
+
+4. **Access the application**:
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:5000
+
+### Troubleshooting Docker Issues
+
+If you encounter the error:
+```
+error during connect: in the default daemon configuration on Windows, the docker client must be run with elevated privileges to connect
+```
+
+Make sure:
+1. Docker Desktop is running
+2. Run your command prompt or PowerShell as Administrator
+3. Docker service is properly installed and running
+
+For other Docker-related issues, check:
+- Docker Desktop is properly installed
+- You have sufficient permissions
+- The Docker daemon is running
+
+## API Integration
+
+### Google Gemini API
+
+The backend integrates with Google's Gemini API for AI-powered analysis of text and documents:
+
+1. **Setup**:
+   - Obtain a Google API key from the [Google AI Studio](https://makersuite.google.com/app/apikey)
+   - Add your API key to the backend `.env` file as `GOOGLE_API_KEY=your_api_key_here`
+
+2. **Implementation**:
+   - The integration is set up in the `inputService.js` file
+   - Files are converted to base64 format for the API
+   - Requests are sent to the Gemini API endpoint
+   - Results are processed and extracted for further analysis
+
 ## Getting Started
+
+### Backend Setup
+
+```bash
+# Navigate to backend directory
+cd pramana-ai/backend
+
+# Install dependencies
+npm install
+
+# Create .env file
+cat > .env << EOL
+PORT=5000
+NODE_ENV=development
+GOOGLE_API_KEY=your_google_api_key_here
+EOL
+
+# Run development server
+npm run dev
+```
+
+## Testing File Upload Functionality
+
+A dedicated test page is available to test the file upload functionality with the Google Gemini API integration:
+
+1. Ensure both backend and frontend servers are running
+2. Navigate to http://localhost:3000/test-upload in your browser
+3. Upload an image or document file
+4. Click the "Upload" button
+5. View the extracted text and analysis results from the Google Gemini API
 
 ### Frontend Setup
 
@@ -49,6 +139,9 @@ cd pramana-ai
 
 # Install dependencies
 npm install
+
+# Create .env.local file
+echo "NEXT_PUBLIC_API_BASE_URL=http://localhost:5000/api" > .env.local
 
 # Run development server
 npm run dev
