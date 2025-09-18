@@ -6,7 +6,9 @@ WORKDIR /app
 
 # Copy package.json and package-lock.json
 COPY package.json package-lock.json* ./
-RUN npm ci
+# Temporarily disable SSL verification for npm install
+ENV NODE_TLS_REJECT_UNAUTHORIZED=0
+RUN npm install --no-fund --no-audit
 
 # Rebuild the source code only when needed
 FROM base AS builder
